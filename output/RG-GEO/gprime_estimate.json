@@ -1,0 +1,16 @@
+{
+  "primary_definition": "median over 90 segments of g*(mean rho below z0 - mean rho above z0)/rho0; training-mean raw T/S profile at nearest raw grid column and training-mean z0",
+  "g_prime_primary": 0.029625882617896518,
+  "n_segments": 90,
+  "per_segment_gprime_median": 0.029625882617896518,
+  "per_segment_gprime_mean": 0.02850660896920122,
+  "per_segment_gprime_p10": 0.023800703173335398,
+  "per_segment_gprime_p90": 0.03337010878115911,
+  "alternative_z0_pm10": 0.011312144576724033,
+  "alternative_surface_to_deepest": 0.04903908850316819,
+  "training_dates": 198,
+  "train_start": "2023-03-01",
+  "train_end": "2023-09-14",
+  "delta_m_for_alternative": 10.0,
+  "note": "Only training-period raw thetao/so and training-period z0 are used. No test T/S, no test u/v and no test-time g' calibration."
+}

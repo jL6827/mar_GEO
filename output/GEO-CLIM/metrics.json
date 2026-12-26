@@ -1,0 +1,20 @@
+{
+  "method": "GEO-CLIM (GEO-130 + training-mean reference velocity; hybrid)",
+  "MAE_u": 0.08849239655431271,
+  "MAE_v": 0.09166086735429614,
+  "MAE_vec": 0.1446402313448785,
+  "RMSE_u": 0.12458123438814166,
+  "RMSE_v": 0.11580441599263444,
+  "RMSE_vec": 0.17009158334576174,
+  "R2_u": 0.8391165155783694,
+  "R2_v": 0.7572280088756429,
+  "R2_vec": 0.8092997747058894,
+  "dir_err_deg": 22.433511613038572,
+  "dir_err_speed_threshold": 0.02,
+  "n_rows": 1440,
+  "n_rows_total": 1440,
+  "variant": "GEO-CLIM",
+  "reference": "deepest available level + training-period mean raw u/v at that level (hybrid)",
+  "input": "raw thetao/so on test dates + raw u/v on TRAINING days only for the reference velocity",
+  "uses_test_uo_vo": false
+}

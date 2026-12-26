@@ -1,0 +1,20 @@
+{
+  "method": "GEO-0 (thermal wind, zero velocity at surface)",
+  "MAE_u": 0.2879789026317136,
+  "MAE_v": 0.19798949044182723,
+  "MAE_vec": 0.405226940040613,
+  "RMSE_u": 0.4115531791736124,
+  "RMSE_v": 0.256307002781092,
+  "RMSE_vec": 0.48483945689530483,
+  "R2_u": -0.7557316013982316,
+  "R2_v": -0.18923938298040954,
+  "R2_vec": -0.5494639288888465,
+  "dir_err_deg": 117.59453397255669,
+  "dir_err_speed_threshold": 0.02,
+  "n_rows": 1440,
+  "n_rows_total": 1440,
+  "variant": "GEO-0",
+  "reference": "shallowest available level (~0.494 m); reference velocity = 0",
+  "input": "raw thetao/so on the test dates (no velocity input, no training)",
+  "uses_test_uo_vo": false
+}

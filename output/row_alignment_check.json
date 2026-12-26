@@ -1,0 +1,9 @@
+{
+  "n_rows": 1440,
+  "n_unique_date_segment": 1440,
+  "n_days": 16,
+  "n_segments": 90,
+  "all_pred_finite": true,
+  "keys_match_test_csv": true,
+  "test_rows": 1440
+}

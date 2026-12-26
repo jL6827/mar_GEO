@@ -1,0 +1,51 @@
+{
+  "source_nc": "data\\SouthChinaSea\\raw\\2023_0_150.nc",
+  "box": [
+    109.0,
+    111.25,
+    8.5,
+    14.25
+  ],
+  "grid": {
+    "nx": 28,
+    "ny": 70,
+    "nz": 24,
+    "nt": 214
+  },
+  "k": 90,
+  "criterion": "max |dσ0/dz| midpoint, no threshold / no row dropping",
+  "smoothing": {
+    "median_window": 5,
+    "sigma_time": 3.0,
+    "sigma_space": 1.2,
+    "spike_limit": 18.0,
+    "segment_time_sigma": 2.0,
+    "min_depth": 5.0,
+    "max_depth": 120.0
+  },
+  "ocean_points": 1839,
+  "ocean_fraction": 0.938265306122449,
+  "rows": 19260,
+  "segments": 90,
+  "depth_stats": {
+    "min": 6.699117721458586,
+    "max": 96.74564617101947,
+    "mean": 43.7528662174201
+  },
+  "segment_depth_raw_min": 5.7594194412231445,
+  "segment_depth_raw_max": 101.0276870727539,
+  "segment_depth_smooth_min": 5.759599936517405,
+  "segment_depth_smooth_max": 100.18713058932323,
+  "split": {
+    "mode": "time",
+    "split_date": "2023-09-15",
+    "train_rows": 17820,
+    "test_rows": 1440,
+    "train_days": 198,
+    "test_days": 16,
+    "train_start": "2023-03-01",
+    "train_end": "2023-09-14",
+    "test_start": "2023-09-15",
+    "test_end": "2023-09-30"
+  }
+}

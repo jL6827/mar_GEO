@@ -1,0 +1,118 @@
+{
+  "method": "GEO/TW: geostrophic/thermal-wind reconstruction from raw T/S",
+  "command": "E:\\envs\\Anaconda3\\envs\\mar_PINN-2\\python.exe run_geo.py",
+  "raw_nc": "E:\\Python_where\\Python\\PythonProject\\mar_PINN-2\\data\\SouthChinaSea\\raw\\2023_0_150.nc",
+  "train_csv": "E:\\Python_where\\Python\\PythonProject\\mar_GEO\\data\\processed_data_mean_train.csv",
+  "test_csv": "E:\\Python_where\\Python\\PythonProject\\mar_GEO\\data\\processed_data_mean_test.csv",
+  "w_box": {
+    "lat": [
+      8.5,
+      14.25
+    ],
+    "lon": [
+      109.0,
+      111.25
+    ]
+  },
+  "n_test_rows": 1440,
+  "test_dates": [
+    "2023-09-15",
+    "2023-09-16",
+    "2023-09-17",
+    "2023-09-18",
+    "2023-09-19",
+    "2023-09-20",
+    "2023-09-21",
+    "2023-09-22",
+    "2023-09-23",
+    "2023-09-24",
+    "2023-09-25",
+    "2023-09-26",
+    "2023-09-27",
+    "2023-09-28",
+    "2023-09-29",
+    "2023-09-30"
+  ],
+  "references": {
+    "GEO-130": "zero velocity at the deepest available level (130.666 m where wet, local bottom otherwise)",
+    "GEO-0": "zero velocity at the shallowest available level (~0.494 m)",
+    "GEO-CLIM": "GEO-130 + training-period mean raw u/v at the local deepest level (hybrid; train u/v only)"
+  },
+  "primary_variant": "GEO-130",
+  "physics": {
+    "density": "TEOS-10 in-situ density from gsw; GLORYS thetao is potential temperature -> CT_from_pt; so is practical salinity -> SA_from_SP",
+    "shear": "du/dd = -(g/(f*rho0))*drho/dy ; dv/dd = +(g/(f*rho0))*drho/dx ; depth positive downward",
+    "integration": "trapezoidal from the reference level; no barotropic component unless a reference velocity is supplied",
+    "horizontal_gradients": "central differences with one-sided fallback at NaN/land/boundary",
+    "interpolation": "trilinear (depth,lat,lon) to the 1,440 W test rows; land/dry-cell NaNs filled by nearest value only for interpolation",
+    "clim_reference": "GEO-CLIM training-mean raw u/v per depth level (training days only); land NaNs in that reference field filled by nearest for the reference only"
+  },
+  "input_regime": "Uses raw thetao/so at the test dates. This is a T/S-driven diagnostic, NOT the same input set as the coordinate-only Marble/ViT/UNet/FNO baselines.",
+  "geo_ssh_note": "GEO-SSH was not run: the raw file has no zos/SSH; external altimetry would be required.",
+  "uses_test_uo_vo": false,
+  "sanity_check": {
+    "purpose": "training-only sign/magnitude sanity check; NOT used for tuning or selection",
+    "dates": [
+      "2023-03-01",
+      "2023-03-19",
+      "2023-04-06",
+      "2023-04-24",
+      "2023-05-12",
+      "2023-05-30",
+      "2023-06-16",
+      "2023-07-04",
+      "2023-07-22",
+      "2023-08-09",
+      "2023-08-27",
+      "2023-09-14"
+    ],
+    "n_rows": 1080,
+    "n_rows_total": 1080,
+    "corr_u": 0.8260235752673187,
+    "corr_v": 0.721987104879105,
+    "metrics": {
+      "MAE_u": 0.09469725879009909,
+      "MAE_v": 0.12671467913911047,
+      "MAE_vec": 0.1776401777934459,
+      "RMSE_u": 0.12841243644737732,
+      "RMSE_v": 0.1660297985922746,
+      "RMSE_vec": 0.20989437309023554,
+      "R2_u": 0.671925570395868,
+      "R2_v": 0.5111021909384439,
+      "R2_vec": 0.5868982191786407,
+      "dir_err_deg": 43.38231737454498,
+      "dir_err_speed_threshold": 0.02,
+      "n_rows": 1080,
+      "n_rows_total": 1080
+    }
+  },
+  "reference_coverage": {
+    "n_test_days": 16,
+    "frac_grid_cells_with_deepest_level_valid": 0.8346938775510204,
+    "frac_grid_cells_using_local_bottom_reference": 0.1653061224489796,
+    "frac_target_rows_nearest_cell_missing_deepest_level": 0.1111111111111111,
+    "frac_target_rows_nearest_cell_uses_local_bottom": 0.1111111111111111,
+    "n_target_rows_target_depth_below_nearest_bottom": 0,
+    "deepest_level_m": 130.66600036621094,
+    "note": "GEO-130 uses 130.666 m where wet, otherwise the local deepest wet level; the target rows are interpolated from the grid after nearest filling of land NaNs."
+  },
+  "row_alignment_check": {
+    "n_rows": 1440,
+    "n_unique_date_segment": 1440,
+    "n_days": 16,
+    "n_segments": 90,
+    "all_pred_finite": true,
+    "keys_match_test_csv": true,
+    "test_rows": 1440
+  },
+  "elapsed_sec": 2.016624689102173,
+  "environment": {
+    "python": "E:\\envs\\Anaconda3\\envs\\mar_PINN-2\\python.exe",
+    "python_version": "3.11.14",
+    "numpy": "2.0.1",
+    "pandas": "2.3.3",
+    "xarray": "2026.7.0",
+    "scipy": "1.16.0",
+    "gsw": "3.6.23"
+  }
+}

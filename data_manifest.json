@@ -1,0 +1,35 @@
+{
+  "raw_nc": {
+    "path": "E:\\Python_where\\Python\\PythonProject\\mar_PINN-2\\data\\SouthChinaSea\\raw\\2023_0_150.nc",
+    "sha256": "0C1A5E9D219ED6EC2F640FEF42137BD96BB16EC15C48A24DEAD545494EF4A3AC",
+    "bytes": 3289252011,
+    "dimensions": {
+      "time": 214,
+      "depth": 24,
+      "latitude": 289,
+      "longitude": 277
+    },
+    "variables": ["thetao", "so", "uo", "vo"],
+    "time_range": ["2023-03-01", "2023-09-30"],
+    "depth_range_m": [0.494025, 130.666],
+    "source": "MERCATOR GLORYS12V1; thetao is sea_water_potential_temperature; so is practical salinity"
+  },
+  "w_train_csv": {
+    "path": "mar_GEO\\data\\processed_data_mean_train.csv",
+    "rows": 17820,
+    "days": 198,
+    "segments": 90,
+    "sha256": "4BCA7D812C12E6600CEC7CA6D0CD54C14163BEA0E98B753C9A79E5CD3403CC86"
+  },
+  "w_test_csv": {
+    "path": "mar_GEO\\data\\processed_data_mean_test.csv",
+    "rows": 1440,
+    "days": 16,
+    "segments": 90,
+    "sha256": "E016E09DD6D9052CA4EA090B3FB1272CF98588BD24EAF309722FBCCE3C49AF81"
+  },
+  "w_meta_json": {
+    "path": "mar_GEO\\data\\meta.json",
+    "sha256": "B10C8678A7F21A53997C795FB56EE88B9D0831467CF8CC29AE65A3CE582C56FF"
+  }
+}
